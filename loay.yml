@@ -1,0 +1,13 @@
+---
+- name: get users exist
+  hosts: webservers
+  become: true
+  tasks:
+    - name: clist users
+      ansible.builtin.shell:
+        cmd: " cat /etc/passwd |cut -d: -f1"
+      register: users
+
+    - name: print usres
+      ansible.builtin.debug:
+       var:  users.stdout_lines

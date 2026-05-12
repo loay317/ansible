@@ -1,0 +1,14 @@
+---
+- name: Manage timesync with 3 servers
+  hosts: webserver
+  vars:
+    timesync_ntp_servers:
+      - hostname: control.lab.example.com
+        iburst: true
+      - hostname: node3.lab.example.com
+        iburst: true
+  roles:
+    - rhel-system-roles.timesync
+```
+
+
